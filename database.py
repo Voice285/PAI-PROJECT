@@ -14,35 +14,42 @@ def create_tables():
     
     cur.execute("""
         CREATE TABLE IF NOT EXISTS users(
-        user_id INTEGER PRIMARY KEY AUTOINCREMENT 
-        username TEXT NOT NULL UNIQUE
-        password_hash TEXT NOT NULL
-        role TEXT NOT NULL
-        linked_student 
-        staff_id
+        user_id INTEGER PRIMARY KEY AUTOINCREMENT, 
+        username TEXT NOT NULL UNIQUE,
+        password TEXT NOT NULL,
+        user_role TEXT NOT NULL,
+        student_id TEXT,
+        staff_id INTEGER,
+        FOREIGN KEY (student_id) REFERENCES students(student_id),
+        FOREIGN KEY (staff_id) REFERENCES staff(staff_id)
         )
     """)
     
     cur.execute("""
         CREATE TABLE IF NOT EXISTS students(
-        student_id
-        name 
-        department_id
-        email
+        student_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        department_id INTEGER, 
+        FOREIGN KEY (department_id) REFERENCES departments(department_id) 
         )
     """)
+
     cur.execute("""
         CREATE TABLE IF NOT EXISTS staff(
-        staff_id
-        name
-        department_id
-        designation
+        staff_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        designation TEXT, 
+        department_id INTEGER, 
+        FOREIGN KEY (department_id) REFERENCES departments(department_id)
         )
     """)
+
     cur.execute("""
         CREATE TABLE IF NOT EXISTS departments (
-        department_id INTEGER PRIMARY KEY AUTOINCREMENT
+        department_id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL UNIQUE
         )
-    """
-    )
+    """)
+
+    
