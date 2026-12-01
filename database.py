@@ -1,9 +1,9 @@
 import sqlite3
 
-DB_NAME = "project.db"
+database = "project.db"
 
 def get_connection():
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(database)
     conn.execute("PRAGMA foreign_keys = ON")
     conn.row_factory = sqlite3.Row
     return conn
@@ -14,14 +14,15 @@ def create_tables():
     
     cur.execute("""
         CREATE TABLE IF NOT EXISTS users(
-        user_id
-        username
-        password_hash
-        role
-        linked_student
+        user_id INTEGER PRIMARY KEY AUTOINCREMENT 
+        username TEXT NOT NULL UNIQUE
+        password_hash TEXT NOT NULL
+        role TEXT NOT NULL
+        linked_student 
         staff_id
         )
     """)
+    
     cur.execute("""
         CREATE TABLE IF NOT EXISTS students(
         student_id
