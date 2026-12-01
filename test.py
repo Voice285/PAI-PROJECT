@@ -10,9 +10,9 @@ def get_connection():
 
 def create_tables():
     conn = get_connection()
-    curr = conn.cursor()
+    cur = conn.cursor()
     
-    curr.execute("""
+    cur.execute("""
         CREATE TABLE IF NOT EXISTS users(
         user_id
         username
@@ -22,7 +22,7 @@ def create_tables():
         staff_id
         )
     """)
-    curr.execute("""
+    cur.execute("""
         CREATE TABLE IF NOT EXISTS students(
         student_id
         name 
@@ -30,7 +30,7 @@ def create_tables():
         email
         )
     """)
-    curr.execute("""
+    cur.execute("""
         CREATE TABLE IF NOT EXISTS staff(
         staff_id
         name
@@ -38,7 +38,7 @@ def create_tables():
         designation
         )
     """)
-    curr.execute("""
+    cur.execute("""
         CREATE TABLE IF NOT EXISTS departments (
         department_id INTEGER PRIMARY KEY AUTOINCREMENT
         name TEXT NOT NULL UNIQUE
